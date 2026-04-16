@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Elegant Clothing Store Design System
+   Inspired by COS, Everlane, Arket - warm neutrals, clean typography
+*/
+
+@layer base {
+  :root {
+    /* Warm cream/off-white background */
+    --background: 40 20% 98%;
+    --foreground: 30 10% 15%;
+
+    /* Cards slightly warmer */
+    --card: 40 25% 97%;
+    --card-foreground: 30 10% 15%;
+
+    --popover: 40 25% 97%;
+    --popover-foreground: 30 10% 15%;
+
+    /* Primary - charcoal with warmth */
+    --primary: 30 10% 15%;
+    --primary-foreground: 40 20% 98%;
+
+    /* Secondary - warm stone */
+    --secondary: 35 15% 92%;
+    --secondary-foreground: 30 10% 25%;
+
+    /* Muted - soft warm gray */
+    --muted: 35 10% 90%;
+    --muted-foreground: 30 8% 45%;
+
+    /* Accent - terracotta */
+    --accent: 15 65% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 35 15% 88%;
+    --input: 35 15% 88%;
+    --ring: 30 10% 15%;
+
+    --radius: 0.25rem;
+
+    /* Custom additions */
+    --success: 145 60% 40%;
+    --success-foreground: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 30 10% 8%;
+    --foreground: 40 20% 95%;
+
+    --card: 30 10% 10%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 30 10% 10%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 40 20% 95%;
+    --primary-foreground: 30 10% 8%;
+
+    --secondary: 30 10% 15%;
+    --secondary-foreground: 40 20% 95%;
+
+    --muted: 30 10% 18%;
+    --muted-foreground: 35 10% 60%;
+
+    --accent: 15 65% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 10% 18%;
+    --input: 30 10% 18%;
+    --ring: 40 20% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight font-light;
+  }
+}
+
+@layer components {
+  .product-card {
+    @apply bg-card rounded overflow-hidden transition-all duration-300;
+  }
+  
+  .product-card:hover {
+    @apply shadow-lg;
+  }
+  
+  .product-card:hover .product-image {
+    @apply scale-105;
+  }
+  
+  .product-image {
+    @apply w-full aspect-[3/4] object-cover transition-transform duration-500;
+  }
+  
+  .price-tag {
+    @apply text-muted-foreground font-normal;
+  }
+  
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-6 py-3 text-sm uppercase tracking-widest font-normal transition-all duration-200 hover:opacity-90;
+  }
+  
+  .btn-outline {
+    @apply border border-primary text-primary px-6 py-3 text-sm uppercase tracking-widest font-normal transition-all duration-200 hover:bg-primary hover:text-primary-foreground;
+  }
+  
+  .section-title {
+    @apply text-2xl md:text-3xl font-light tracking-wide;
+  }
+  
+  .nav-link {
+    @apply text-sm uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors duration-200;
+  }
+  
+  .admin-input {
+    @apply w-full px-4 py-3 border border-border bg-background rounded text-sm focus:outline-none focus:ring-1 focus:ring-primary transition-all;
+  }
+  
+  .size-chip {
+    @apply px-3 py-2 border border-border text-sm hover:border-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200 cursor-pointer;
+  }
+  
+  .size-chip.selected {
+    @apply border-primary bg-primary text-primary-foreground;
+  }
+}

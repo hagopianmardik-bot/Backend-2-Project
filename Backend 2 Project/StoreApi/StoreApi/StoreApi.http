@@ -1,0 +1,25 @@
+@StoreApi_HostAddress = https://localhost:7201
+
+### Get all categories
+GET {{StoreApi_HostAddress}}/api/categories
+Accept: application/json
+
+###
+
+### Get category by slug
+GET {{StoreApi_HostAddress}}/api/categories?slug=electronics
+Accept: application/json
+
+###
+
+### Get all products
+GET {{StoreApi_HostAddress}}/api/products
+Accept: application/json
+
+###
+
+### Get product by slug
+GET {{StoreApi_HostAddress}}/api/products?slug=wireless-mouse
+Accept: application/json
+
+###
